@@ -85,35 +85,35 @@ def child_main(script):
         def __getitem__(self, k): return k in self.keys
 
     # ---------------- matplotlib hook
- def hook_mpl():
-    import matplotlib
-    matplotlib.use("Agg")
+    def hook_mpl():
+        import matplotlib
+        matplotlib.use("Agg")
 
-    import matplotlib.pyplot as plt
-    import io
-    import time
+        import matplotlib.pyplot as plt
+        import io
+        import time
 
-    def show(*args, **kwargs):
-        for number in plt.get_fignums():
-            fig = plt.figure(number)
+        def show(*args, **kwargs):
+            for number in plt.get_fignums():
+                fig = plt.figure(number)
 
-            buf = io.BytesIO()
-            fig.savefig(
-                buf,
-                format="jpeg",
-                dpi=fig.dpi,
-                bbox_inches="tight"
-            )
+                buf = io.BytesIO()
+                fig.savefig(
+                    buf,
+                    format="jpeg",
+                    dpi=fig.dpi,
+                    bbox_inches="tight"
+                )
 
-            publish(buf.getvalue())
-            time.sleep(0.6)
+                publish(buf.getvalue())
+                time.sleep(0.6)
 
-    def pause(seconds=0.001):
-        show()
-        time.sleep(max(seconds, 0.001))
+        def pause(seconds=0.001):
+            show()
+            time.sleep(max(seconds, 0.001))
 
-    plt.show = show
-    plt.pause = pause
+        plt.show = show
+        plt.pause = pause
 
     # ---------------- OpenCV hook
     def hook_cv2():
@@ -830,7 +830,7 @@ function sndPoll(r){if(!r.snds)return;const ids=r.snds.map(x=>parseInt(x));
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("serve"); s.add_argument("--dir", default="~/drowsiness_lab"); s.add_argument("--port", type=int, default=8765)
+    s = sub.add_parser("serve"); s.add_argument("--dir", default="~/pyout_projects"); s.add_argument("--port", type=int, default=8765)
     r = sub.add_parser("run"); r.add_argument("script")
     c = sub.add_parser("child"); c.add_argument("script")
     m = sub.add_parser("camera"); m.add_argument("url", help="IP Webcam address, or 'off'")
