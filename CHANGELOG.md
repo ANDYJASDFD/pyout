@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-04
+- **Pydroid-style Samples screen** with category descriptions, and 14 new free samples: OpenCV (image tricks, camera edges, face detection, color tracker, motion detector, QR reader), TensorFlow (hello, linear fit, XOR, MNIST, TFLite depth) and PyTorch (autograd, CNN on shapes, image classifier). OpenCV, TensorFlow and PyTorch are their own categories.
+- **Window mode** for pyglet, Arcade, raylib, Ursina, Panda3D, moderngl, glfw and vispy: the script's own window is shown in the Output tab (software OpenGL on a virtual 800x600 screen), touch acts as the mouse. Two samples added.
 - **Vision and AI** menu group with 7 new samples: walking guide, sign trainer, OMNIVISION live, room floor plan (A* path), PyTorch digits, PyTorch check, phone benchmark. The same files are in `examples/`.
 - **Automatic backups**: the previous version of a file is saved to `~/.pyout/backups/` when you press Run (newest 15 per file).
 - Slim, transparent top bar (smaller menu, `+`, run and stop buttons).

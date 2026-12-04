@@ -111,6 +111,10 @@ The menu has a **Vision and AI** group (also in `examples/`). They need your cam
 
 Honest limits: depth comes from one ordinary camera, so shapes are believable but sizes are approximate and long walks drift.
 
+## Samples, organized like Pydroid (but nothing is premium)
+
+Menu -> Samples opens categories with short descriptions: Basics, Math and data, Games and windows, Camera and sound, **OpenCV** (6 + camera), **TensorFlow** (5), **PyTorch** (5), Phone, Vision and AI, Windows (OpenGL). Tap a lesson to open it in the editor, then press the green play button. The same files are in `examples/lib/`. Samples that download data (MNIST, MobileNet weights) say so in their description; the camera samples need the camera, and the face detector needs OpenCV 4.
+
 ## Start PyOut with the right Python
 
 If your libraries live in a virtual environment (for example `tfenv`), start the runner with that Python, or PyOut will say `No module named 'cv2'`:
@@ -121,6 +125,17 @@ source ~/.bashrc
 ```
 
 Do not use the Libs tab's quick install for OpenCV: pip may try to build OpenCV 5 from source and break a working install. Use `opencv-python-headless<5` (OpenCV 5 no longer ships the old face detector).
+
+## Window mode (pyglet, Arcade, raylib, Ursina, Panda3D)
+
+Libraries that open their own OpenGL window now work too. PyOut detects `import pyglet`, `arcade`, `pyray`/`raylib`, `ursina`, `panda3d`, `moderngl`, `glfw` or `vispy`, starts a virtual screen with software OpenGL, and shows it in the Output tab. Touch becomes the mouse.
+
+```
+apt install -y xvfb xdotool libgl1 libgl1-mesa-dri libglx-mesa0
+pip install pyglet arcade
+```
+
+Honest limits: no GPU, so simple 2D scenes are smooth and heavy 3D is slow. Some libraries may have no ARM wheel for your Python version (Ursina and Panda3D are the likeliest to fail). The virtual screen is 800x600 for these scripts, so open windows of that size or smaller.
 
 ## Automatic backups
 
