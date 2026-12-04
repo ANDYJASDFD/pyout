@@ -96,6 +96,40 @@ Controls: cross button = rotate, magnifier button = move, pinch = zoom, Home = r
 
 Not supported yet: animation callbacks, the GUI (`o3d.visualization.gui`) and offscreen rendering APIs.
 
+## Vision and AI examples
+
+The menu has a **Vision and AI** group (also in `examples/`). They need your camera, OpenCV and, for some, the MiDaS depth model (`midas_small.tflite`) and the voice helper.
+
+| Example | What it does |
+|---|---|
+| Walking guide | Camera + depth AI: tells you by voice where it is safe to walk (a learning project, not a safety device) |
+| Sign trainer | Teach the phone your own hand shapes (any sign language), read them live, build and speak sentences |
+| OMNIVISION live | Walk around and watch a 3D map of the room build up, with your path and camera positions |
+| Room floor plan | Finds floor and walls in the dots, makes a top-down map and plans an A* path |
+| PyTorch digits / check | Train and test small networks with `torch`, `torch.nn`, `torchvision` on the phone's CPU |
+| Phone benchmark | Times Python, NumPy, OpenCV and matplotlib |
+
+Honest limits: depth comes from one ordinary camera, so shapes are believable but sizes are approximate and long walks drift.
+
+## Start PyOut with the right Python
+
+If your libraries live in a virtual environment (for example `tfenv`), start the runner with that Python, or PyOut will say `No module named 'cv2'`:
+
+```
+echo "alias pyout='/root/tfenv/bin/python /root/pyout/termux/pyout.py serve'" >> ~/.bashrc
+source ~/.bashrc
+```
+
+Do not use the Libs tab's quick install for OpenCV: pip may try to build OpenCV 5 from source and break a working install. Use `opencv-python-headless<5` (OpenCV 5 no longer ships the old face detector).
+
+## Automatic backups
+
+Each time you press Run and the file changed, the previous version is kept in `~/.pyout/backups/` (newest 15 per file).
+
+## How PyOut runs Open3D on a phone
+
+Open3D has no Android build, but PyOut runs real Ubuntu inside Termux, so pip finds the normal Linux ARM wheel. Open3D wants a window and OpenGL, so PyOut gives it a virtual screen (Xvfb) with software OpenGL, captures what it draws and sends it to the app as a picture, and maps your touches to rotate and zoom.
+
 ## Troubleshooting
 
 See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).

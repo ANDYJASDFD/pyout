@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04
+- **Vision and AI** menu group with 7 new samples: walking guide, sign trainer, OMNIVISION live, room floor plan (A* path), PyTorch digits, PyTorch check, phone benchmark. The same files are in `examples/`.
+- **Automatic backups**: the previous version of a file is saved to `~/.pyout/backups/` when you press Run (newest 15 per file).
+- Slim, transparent top bar (smaller menu, `+`, run and stop buttons).
+- README: how to start PyOut with a virtual environment, why not to quick-install OpenCV, and how Open3D works on a phone.
+
 ## 2026-12-02
 - **Open3D** support: draw_geometries / draw / Visualizer shown in the Output tab (real software rendering through Xvfb, with a matplotlib fallback; a black picture counts as a failure and triggers the fallback).
 - **Interactive matplotlib**: full-screen plots, pan, pinch zoom, box zoom, Home/Back/Forward, grid, Save PNG, 3D rotate. `plt.show()` now waits until you tap X.
