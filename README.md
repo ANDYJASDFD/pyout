@@ -111,6 +111,10 @@ The menu has a **Vision and AI** group (also in `examples/`). They need your cam
 
 Honest limits: depth comes from one ordinary camera, so shapes are believable but sizes are approximate and long walks drift.
 
+## Samples, organized like Pydroid (but nothing is premium)
+
+Menu -> Samples opens categories with short descriptions: Basics, Math and data, Games and windows, Camera and sound, **OpenCV** (6 + camera), **TensorFlow** (5), **PyTorch** (5), Phone, Vision and AI, Windows (OpenGL). Tap a lesson to open it in the editor, then press the green play button. The same files are in `examples/lib/`. Samples that download data (MNIST, MobileNet weights) say so in their description; the camera samples need the camera, and the face detector needs OpenCV 4.
+
 ## Start PyOut with the right Python
 
 If your libraries live in a virtual environment (for example `tfenv`), start the runner with that Python, or PyOut will say `No module named 'cv2'`:
@@ -121,6 +125,21 @@ source ~/.bashrc
 ```
 
 Do not use the Libs tab's quick install for OpenCV: pip may try to build OpenCV 5 from source and break a working install. Use `opencv-python-headless<5` (OpenCV 5 no longer ships the old face detector).
+
+## Window mode (pyglet, Arcade, raylib, Ursina, Panda3D)
+
+Libraries that open their own OpenGL window now work too. PyOut detects `import pyglet`, `arcade`, `pyray`/`raylib`, `ursina`, `panda3d`, `moderngl`, `glfw` or `vispy`, starts a virtual screen with software OpenGL, and shows it in the Output tab. Touch becomes the mouse.
+
+```
+apt install -y xvfb xdotool libgl1 libgl1-mesa-dri libglx-mesa0
+pip install pyglet arcade
+```
+
+Honest limits: no GPU, so simple 2D scenes are smooth and heavy 3D is slow. Some libraries may have no ARM wheel for your Python version (Ursina and Panda3D are the likeliest to fail). The virtual screen is 800x600 for these scripts, so open windows of that size or smaller.
+
+### Optional: use the Termux:X11 app as the display (experimental)
+
+Instead of the built-in virtual screen, windows can open in the real Termux:X11 app (separate app, so you switch to it to see the window). In plain Termux: `pkg install x11-repo termux-x11-nightly`, install the Termux:X11 app from its GitHub releases, run `termux-x11 :0 &` and open the app. Then log in with `proot-distro login ubuntu --shared-tmp` and start PyOut with `PYOUT_DISPLAY=:0 pyout`. Tkinter, turtle, Qt, pyglet, Arcade and similar windows then open there. PyOut does not copy this display into the Output tab, and touch goes to the Termux:X11 app. Leave `PYOUT_DISPLAY` unset for the normal in-app window mode.
 
 ## Automatic backups
 
@@ -151,3 +170,14 @@ Internet access is used only to reach the local runner. The camera and microphon
 ## License
 
 See [LICENSE](LICENSE).
+
+## Desktop tab (experimental)
+
+Menu > **Desktop** opens a real Linux desktop inside PyOut (TigerVNC + noVNC, all on 127.0.0.1).
+While it is running, scripts that open their own window (tkinter, pyglet, Arcade, Ursina...) show up there instead of the small preview, and you can touch and type in it.
+
+Install once, inside Ubuntu:
+
+    apt install -y tigervnc-standalone-server novnc websockify openbox
+
+If something is missing, the Desktop screen prints the exact command. Tap **Stop desktop** to shut it down.
