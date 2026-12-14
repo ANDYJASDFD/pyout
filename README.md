@@ -1,6 +1,10 @@
-# PyOut
+<p align="center"><img src="docs/icon.png" alt="PyOut icon" width="96"></p>
+
+<h1 align="center">PyOut</h1>
 
 A free, Pydroid-style Python IDE for Android, built to run real Python (with matplotlib, OpenCV, pygame, tkinter and more) on your phone.
+
+<p align="center"><img src="docs/screenshots/pyout.jpg" alt="PyOut running on an Android phone" width="320"></p>
 
 PyOut has two parts that talk to each other on `127.0.0.1`, so **no internet is needed** to run your code:
 
@@ -12,12 +16,18 @@ PyOut has two parts that talk to each other on `127.0.0.1`, so **no internet is 
 **Editor**
 - Syntax highlighting, autocomplete (needs `jedi`), tabs, find, undo/redo, symbol bar
 - Autosave while you type; Run jumps to Output or Console by itself
+- **One morphing Run / Stop button**: tap play, it turns into pause bars while your script runs; tap again to stop
+- **Mistake warnings** while you type: yellow marks (pyflakes, needs `pip install pyflakes`) and red marks for syntax errors; tap a mark to read it. Switch in Settings
+- Smooth sliding tabs, and a **pip progress bar** (package, MB done / total, speed)
+- **Quick tour** the first time you open it (replay: menu > Quick tour, or type `tour` in the Console)
 - **Themes**: Monokai, Dracula, One Dark, Nord, Solarized Dark, AMOLED Black, GitHub Light (first-launch welcome screen, change later in the menu)
 - **Snippets library**: 13 starter snippets, plus save your own (a selection or a whole file)
-- Samples menu with ready-to-run programs (basics, tkinter, pygame, numpy, matplotlib, turtle, OpenCV camera, microphone, GPS)
+- Samples menu with ready-to-run programs (basics, tkinter, pygame, numpy, matplotlib, turtle, OpenCV camera, microphone, GPS) and a **Projects** group (Snake, Simon, Whack-a-mole and more)
+- **Example libraries** you download once: Kivy, Open3D, PyTorch, Keras, OpenCV, scikit-learn, pygame, Turtle, Algorithms, Matplotlib (each shows its size; delete one or all)
 
 **Running code**
-- Console with `input()` support
+- Console with `input()` support and a Clear button
+- **Desktop tab**: a small Linux desktop inside the app for big windows. Type `desktop` in the Console (or tap the 🖥 button) to send windows and matplotlib plots there, `desktop off` to go back, `help` for the list. Needs once: `apt install -y tigervnc-standalone-server novnc websockify`
 - **Interactive matplotlib**: full-screen plots with pan, pinch zoom, box zoom, Home / Back / Forward, grid, Save PNG; 3D charts rotate with one finger
 - pygame (use `pygame-ce`), tkinter and turtle windows shown in the Output tab, with on-screen keys
 - OpenCV with the phone camera (`cv2.VideoCapture(0)`); works for matplotlib even if OpenCV is missing
@@ -45,6 +55,10 @@ PyOut has two parts that talk to each other on `127.0.0.1`, so **no internet is 
    or by hand: `python ~/pyout/termux/pyout.py serve --dir ~/pyout_projects`
 
 Tips: run `termux-wake-lock` so Android doesn't stop Termux, set Termux battery to "Unrestricted", and put big libraries (torch, TensorFlow) in separate virtualenvs: `source ~/myenv/bin/activate` before starting the runner.
+
+## Desktop mode and matplotlib windows
+
+With Desktop mode on, tkinter, turtle and Qt windows open on the Desktop tab, and **matplotlib opens its own window** (zoom and pan with its toolbar). matplotlib needs a window toolkit: run once in Ubuntu `apt install -y python3-tk`. To use a real window for one file only, make the first line `# pyout: desktop-plot`. If no toolkit is found, PyOut says so and shows the plot in the Output tab instead. This was tested in a browser against the real runner, but a real matplotlib window has not been tested on a phone yet.
 
 ## Speech and GPS helper
 
